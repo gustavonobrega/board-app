@@ -3,7 +3,13 @@ import { Button } from "@/components/button";
 import { Card } from "@/components/card";
 import { Section } from "@/components/section";
 
-export default function Home() {
+interface BoardProps {
+  searchParams: Promise<{ q?: string }>
+}
+
+export default async function Home({ searchParams }: BoardProps) {
+  const { q } = await searchParams
+
   return (
     <main className="grid grid-cols-4 gap-5 flex-1 items-stretch">
       <Section.Root className="bg-navy-800 rounded-xl border-[0.5px] border-navy-500 pt-3 flex flex-col gap-1">
