@@ -2,9 +2,11 @@
 
 import { Loader2Icon, LogInIcon } from "lucide-react";
 import Image from "next/image";
+import { useIsMounted } from "@/hooks/use-is-mounted";
 import { authClient } from "@/lib/auth-client";
 
 export function UserButton() {
+  const mounted = useIsMounted();
   const { data: session, isPending } = authClient.useSession();
 
   async function handleSignIn() {
@@ -17,7 +19,7 @@ export function UserButton() {
 
   return (
     <>
-      {isPending ? (
+      {!mounted || isPending ? (
         <div className="size-8 rounded-full bg-navy-700 border border-navy-500 flex items-center justify-center">
           <Loader2Icon className="size-3.5 text-navy-200 animate-spin" />
         </div>
