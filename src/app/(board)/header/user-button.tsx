@@ -1,7 +1,6 @@
 "use client";
 
 import { Loader2Icon, LogInIcon } from "lucide-react";
-import Image from "next/image";
 import { useIsMounted } from "@/hooks/use-is-mounted";
 import { authClient } from "@/lib/auth-client";
 
@@ -29,11 +28,10 @@ export function UserButton() {
           onClick={handleSignOut}
           className="size-8 rounded-full overflow-hidden cursor-pointer border-2 border-transparent hover:border-navy-200 transition-colors duration-150"
         >
-          <Image
+          {/** biome-ignore lint/performance/noImgElement: Github already optimizes the image */}
+          <img
             src={session.user.image ?? ""}
             alt={session.user.name}
-            width={32}
-            height={32}
             className="size-8 rounded-full"
           />
         </button>
