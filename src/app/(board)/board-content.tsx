@@ -9,6 +9,7 @@ import { Button } from "@/components/button";
 import { Card } from "@/components/card";
 import { LikeButton } from "@/components/like-button";
 import { Section } from "@/components/section";
+import { Skeleton } from "@/components/skeleton";
 import { getIssueInteractions } from "@/http/get-issue-interactions";
 
 interface BoardContentProps {
@@ -58,7 +59,6 @@ export function BoardContent({ issues }: BoardContentProps) {
           <Section.IssueCount>{issues.backlog.length}</Section.IssueCount>
         </Section.Header>
 
-        {/* Content */}
         <Section.Content>
           {issues.backlog.length === 0 ? (
             <div className="flex items-center justify-center py-8 text-center">
@@ -77,11 +77,15 @@ export function BoardContent({ issues }: BoardContentProps) {
                     <Card.Title>{issue.title}</Card.Title>
                   </Card.Header>
                   <Card.Footer>
-                    <LikeButton
-                      issueId={issue.id}
-                      initialLikes={interaction?.likesCount ?? 0}
-                      initialLiked={interaction?.isLiked ?? false}
-                    />
+                    {isLoadingInteractions ? (
+                      <Skeleton className="h-7 w-12 bg-navy-600" />
+                    ) : (
+                      <LikeButton
+                        issueId={issue.id}
+                        initialLikes={interaction?.likesCount ?? 0}
+                        initialLiked={interaction?.isLiked ?? false}
+                      />
+                    )}
 
                     <Button>
                       <MessageCircleIcon className="size-3" />
@@ -105,7 +109,6 @@ export function BoardContent({ issues }: BoardContentProps) {
           <Section.IssueCount>{issues.todo.length}</Section.IssueCount>
         </Section.Header>
 
-        {/* Content */}
         <Section.Content>
           {issues.todo.length === 0 ? (
             <div className="flex items-center justify-center py-8 text-center">
@@ -124,11 +127,15 @@ export function BoardContent({ issues }: BoardContentProps) {
                     <Card.Title>{issue.title}</Card.Title>
                   </Card.Header>
                   <Card.Footer>
-                    <LikeButton
-                      issueId={issue.id}
-                      initialLikes={interaction?.likesCount ?? 0}
-                      initialLiked={interaction?.isLiked ?? false}
-                    />
+                    {isLoadingInteractions ? (
+                      <Skeleton className="h-7 w-12 bg-navy-600" />
+                    ) : (
+                      <LikeButton
+                        issueId={issue.id}
+                        initialLikes={interaction?.likesCount ?? 0}
+                        initialLiked={interaction?.isLiked ?? false}
+                      />
+                    )}
 
                     <Button>
                       <MessageCircleIcon className="size-3" />
@@ -152,7 +159,6 @@ export function BoardContent({ issues }: BoardContentProps) {
           <Section.IssueCount>{issues.in_progress.length}</Section.IssueCount>
         </Section.Header>
 
-        {/* Content */}
         <Section.Content>
           {issues.in_progress.length === 0 ? (
             <div className="flex items-center justify-center py-8 text-center">
@@ -170,11 +176,15 @@ export function BoardContent({ issues }: BoardContentProps) {
                     <Card.Title>{issue.title}</Card.Title>
                   </Card.Header>
                   <Card.Footer>
-                    <LikeButton
-                      issueId={issue.id}
-                      initialLikes={interaction?.likesCount ?? 0}
-                      initialLiked={interaction?.isLiked ?? false}
-                    />
+                    {isLoadingInteractions ? (
+                      <Skeleton className="h-7 w-12 bg-navy-600" />
+                    ) : (
+                      <LikeButton
+                        issueId={issue.id}
+                        initialLikes={interaction?.likesCount ?? 0}
+                        initialLiked={interaction?.isLiked ?? false}
+                      />
+                    )}
 
                     <Button>
                       <MessageCircleIcon className="size-3" />
@@ -198,7 +208,6 @@ export function BoardContent({ issues }: BoardContentProps) {
           <Section.IssueCount>{issues.done.length}</Section.IssueCount>
         </Section.Header>
 
-        {/* Content */}
         <Section.Content>
           {issues.done.length === 0 ? (
             <div className="flex items-center justify-center py-8 text-center">
@@ -217,11 +226,15 @@ export function BoardContent({ issues }: BoardContentProps) {
                     <Card.Title>{issue.title}</Card.Title>
                   </Card.Header>
                   <Card.Footer>
-                    <LikeButton
-                      issueId={issue.id}
-                      initialLikes={interaction?.likesCount ?? 0}
-                      initialLiked={interaction?.isLiked ?? false}
-                    />
+                    {isLoadingInteractions ? (
+                      <Skeleton className="h-7 w-12 bg-navy-600" />
+                    ) : (
+                      <LikeButton
+                        issueId={issue.id}
+                        initialLikes={interaction?.likesCount ?? 0}
+                        initialLiked={interaction?.isLiked ?? false}
+                      />
+                    )}
 
                     <Button>
                       <MessageCircleIcon className="size-3" />
