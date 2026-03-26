@@ -13,4 +13,12 @@
   --color-navy-200: #9397aa;
   --color-navy-100: #c4c7d5;
   --color-navy-50: #ecedf2;
+
+  --animate-slide-in: slide-in 400ms;
+  @keyframes slide-in {
+    from {
+      opacity: 0;
+      transform: translateX(110%);
+    }
+  }
 }
